@@ -1,0 +1,132 @@
+{
+  "info": {
+    "name": "Sharing Vision 2023 - Post Article API",
+    "_postman_id": "sv2023-post-article",
+    "description": "Postman Collection untuk Test Backend Sharing Vision 2023",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create Article",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Contoh Judul Article yang Cukup Panjang\",\n  \"content\": \"Ini adalah contoh content article yang harus memiliki panjang minimal dua ratus karakter agar bisa lolos validasi yang sudah ditetapkan. Kita perlu mengisi konten ini dengan kalimat-kalimat yang bermakna supaya mencukupi persyaratan tersebut ya.\",\n  \"category\": \"Technology\",\n  \"status\": \"publish\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/",
+          "host": ["{{base_url}}"],
+          "path": ["article", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Get All Articles (limit=10, offset=0)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/10/0",
+          "host": ["{{base_url}}"],
+          "path": ["article", "10", "0"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get Article by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/1",
+          "host": ["{{base_url}}"],
+          "path": ["article", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Update Article by ID",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Judul Article yang Sudah Diperbarui dan Lebih Panjang\",\n  \"content\": \"Ini adalah versi terbaru dari content article yang sudah diperbarui. Konten ini juga harus memenuhi minimal dua ratus karakter agar bisa lolos validasi yang sudah ditetapkan. Pastikan semua field yang diisi sudah sesuai dengan aturan validasi.\",\n  \"category\": \"Science\",\n  \"status\": \"draft\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/1",
+          "host": ["{{base_url}}"],
+          "path": ["article", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Delete Article by ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/1",
+          "host": ["{{base_url}}"],
+          "path": ["article", "1"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[Validation Test] Create - Title < 20 char",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Judul Pendek\",\n  \"content\": \"Ini adalah contoh content article yang harus memiliki panjang minimal dua ratus karakter agar bisa lolos validasi yang sudah ditetapkan. Kita perlu mengisi konten ini dengan kalimat-kalimat yang bermakna supaya mencukupi persyaratan tersebut ya.\",\n  \"category\": \"Tech\",\n  \"status\": \"publish\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/",
+          "host": ["{{base_url}}"],
+          "path": ["article", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[Validation Test] Create - Status Invalid",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Contoh Judul Article yang Cukup Panjang\",\n  \"content\": \"Ini adalah contoh content article yang harus memiliki panjang minimal dua ratus karakter agar bisa lolos validasi yang sudah ditetapkan. Kita perlu mengisi konten ini dengan kalimat-kalimat yang bermakna supaya mencukupi persyaratan tersebut ya.\",\n  \"category\": \"Tech\",\n  \"status\": \"deleted\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/",
+          "host": ["{{base_url}}"],
+          "path": ["article", ""]
+        }
+      },
+      "response": []
+    }
+  ]
+}
